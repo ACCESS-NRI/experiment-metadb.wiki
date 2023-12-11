@@ -1,4 +1,4 @@
-# Run Summary database
+#  Database design
 The yaml generated from [run_summary script](https://github.com/aekiss/run_summary) for an experiment is stored in a MongoDB database named [**EXPERIMENTS**](https://cloud.mongodb.com/v2/649b87482811883c50893e94#/metrics/replicaSet/649b87be3f07d95c00a6ac27/explorer/EXPERIMENTS) deployed on mongo atlas. Following are the collections in EXPERIMENT db:
 
 **run_summary**: contains the info for each of the experiment
