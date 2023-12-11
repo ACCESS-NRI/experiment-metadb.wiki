@@ -58,5 +58,28 @@ sync_path = extracted from "Sync path"
 
 **job_diag, namelist, job_config, job_manifest_exec, job_manifest_input, job_env** are all schemaless collections and contains a field **"change_in_job"** which track how the which track the values added, deleted or modified as compared to the first run of the experiment. "change_in_job" is a dict with pbs_run id as key and a dict as value.  These collections are referenced in run_summary instead of pbs_job because a single document in these collection contains info of all the run for an experiment. These are created as separate collection (instead of embedded document) to reduce the size of this collection and the payload when using Data API to access it.
 
+# Data API
+To access this data [Data API](https://www.mongodb.com/docs/atlas/app-services/data-api/) services have be enabled with [Anonymous Authentication](https://www.mongodb.com/docs/atlas/app-services/authentication/anonymous/) i.e. anyone can access the APIs. \
+To access these APIs, an access token is required. Use the API to obtain the access token:
+```
+curl --location --request POST 'https://ap-southeast-2.aws.realm.mongodb.com/api/client/v2.0/app/application-0-uarzy/auth/providers/anon-user/login'
+```
+Copy the access token and use it for [Bearer Authentication](https://www.mongodb.com/docs/atlas/app-services/data-api/authenticate/#bearer-authentication) for any [Data API request](https://www.mongodb.com/docs/atlas/app-services/data-api/examples/). For example to get the info of all the run for a given experiment id use the following request:
+```
+curl --location 'https://ap-southeast-2.aws.data.mongodb-api.com/app/application-0-uarzy/endpoint/data/v1/action/find' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer {YOUR_ACCESS_TOKEN} \
+--data '{
+    "dataSource": "mongodb-atlas",
+    "database": "EXPERIMENTS",
+    "collection": "pbs_job",
+    "filter": {
+        "run_summary" : {
+            "$oid": {EXPERIMENT_ID}
+        }
+    }
+}'
+```
+
 
 
