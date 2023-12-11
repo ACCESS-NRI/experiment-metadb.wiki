@@ -81,5 +81,8 @@ curl --location 'https://ap-southeast-2.aws.data.mongodb-api.com/app/application
 }'
 ```
 
+# Script
+To create the database and to save a yaml to database a [run_summary](https://github.com/ACCESS-NRI/experiment-metadb/tree/dev/run_summary) is created. It contains a model file which has the definition of all the collection and a save_run_summary script which takes a yaml file and save it to the db. It uses mongoengine ORM but has to be migrated to other ORM as mongoengine doesn't support transactions as of now. 
+
 
 
