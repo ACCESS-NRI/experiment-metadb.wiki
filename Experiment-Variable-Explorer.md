@@ -7,4 +7,4 @@ python3 gererate_variable_timeseries.py experiment_name coordinate_variable_file
 where coordinate_variable_file is a json file which contains list of coordinate variables for each realm and experiment_name is the name of a experiment present in intake catalog.
 
 # Web App
-The json generated from the script is plotted on a web app using react.js and next.js. The app is hosted on vercel.
+The json generated from the script is plotted on a web app using react.js and next.js. The app is hosted on vercel. The page is available under the "catelog" folder in src/app.
