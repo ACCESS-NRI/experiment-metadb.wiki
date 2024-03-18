@@ -13,7 +13,7 @@ A [script](https://github.com/ACCESS-NRI/experiment-metadb/tree/dev/variable_inf
 
 # Hasura APIs
 To make the data available, it has been linked with the [Hasura](https://hasura.io/).
-It can be accessed through graphql endpoint https://boss-thrush-10.hasura.app/v1/graphql using any graphql Explorer. One such explorer can be accessed [here](https://cloud.hasura.io/public/graphiql?endpoint=https%3A%2F%2Fboss-thrush-10.hasura.app%2Fv1%2Fgraphql)
+It can be accessed through graphql endpoint https://sincere-slug-43.hasura.app/v1/graphql using any graphql Explorer. One such explorer can be accessed [here](https://cloud.hasura.io/public/graphiql?endpoint=https%3A%2F%2Fsincere-slug-43.hasura.app%2Fv1%2Fgraphql)
 
 Example queries:
 - To get variable info and experiments the variable present in:
@@ -25,7 +25,7 @@ query Variables {
         name
         standard_name
         units
-        expVars {
+        exp_variables {
             experiment {
                 name
                 realm
@@ -51,15 +51,8 @@ query Experiments {
         license
         long_description
         model
-           variable {
-                id
-                long_name
-                name
-                units
-            }
-        }
-    }     version
-        expVars {
+    		version
+        exp_variables {
             variable {
                 id
                 long_name
@@ -75,17 +68,17 @@ query Experiments {
 There are some restapi in case someone don't prefer working with graphqL explorer:
 - To get details of all the experiments:
 ```
-https://boss-thrush-10.hasura.app/api/rest/experiments 
+https://sincere-slug-43.hasura.app/api/rest/experiments 
 ```
 - To get details of a specific experiment:
 ```
-https://boss-thrush-10.hasura.app/api/rest/get-experiment-by-name?name=exp_name
+https://sincere-slug-43.hasura.app/api/rest/get-experiment-by-name?name=exp_name
  ```
 - To get details of all the variables:
 ``` 
-https://boss-thrush-10.hasura.app/api/rest/variables
+https://sincere-slug-43.hasura.app/api/rest/variables
 ```
 - To get details of a specific variable:
 ```
-https://boss-thrush-10.hasura.app/api/rest/get-variable-by-name?variableName=name_of_variable 
+https://sincere-slug-43.hasura.app/api/rest/get-variable-by-name?variableName=name_of_variable 
 
